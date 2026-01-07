@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>80th 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.6);
+        font-size: 18px;
+        animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+        from { transform: translateY(100vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .card {
+        backdrop-filter: blur(12px);
+        background: rgba(255,255,255,0.88);
+        width: 420px;
+        max-width: 92%;
+        padding: 35px 30px;
+        border-radius: 28px;
+        text-align: center;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+        animation: popIn 1s ease;
+    }
+
+    @keyframes popIn {
+        from { transform: scale(0.85); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: #e11d48;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #444;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .buttons {
+        margin-top: 35px;
+        position: relative;
+        height: 130px;
+    }
+
+    button {
+        padding: 14px 28px;
+        border: none;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.25s ease;
+    }
+
+    #yesBtn {
+        background: linear-gradient(135deg, #f43f5e, #ec4899);
+        color: white;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 10px 20px rgba(244,63,94,0.4);
+    }
+
+    #yesBtn:hover {
+        transform: translateX(-50%) scale(1.08);
+    }
+
+    #noBtn {
+        background: #f1f5f9;
+        color: #334155;
+        top: 50px;
+        left: 10%;
+    }
+
+    #tryMessage {
+        margin-top: 12px;
+        font-weight: 600;
+        color: #be123c;
+        display: none;
+        animation: bounce 0.6s ease;
+    }
+
+    @keyframes bounce {
+        0% { transform: scale(0.9); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Reveal card */
+    .reveal {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        text-align: center;
+        animation: revealIn 1s ease;
+        max-width: 420px;
+    }
+
+    @keyframes revealIn {
+        from { transform: translateY(40px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .detail {
+        margin: 18px 0;
+        font-size: 16px;
+        color: #444;
+    }
+
+    .label {
+        font-weight: 600;
+        color: #e11d48;
+        display: block;
+        margin-bottom: 4px;
+    }
+</style>
+</head>
+
+<body>
+
+<script>
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+        heart.style.fontSize = (14 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<div class="card" id="mainCard">
+    <h1>80th Monthsary 💕</h1>
+    <p>
+        <h2>Baba,</h2>
+        Eighty months of laughter, love, and memories with you.
+        <br><br>
+        Will you go on a date with me?
+    </p>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+    </div>
+
+    <div id="tryMessage">Nice try 😏</div>
+</div>
+
+<script>
+    let attempts = 0;
+
+    function moveNo() {
+        const noBtn = document.getElementById("noBtn");
+        const area = document.getElementById("buttonArea");
+        const msg = document.getElementById("tryMessage");
+
+        attempts++;
+        if (attempts >= 5) msg.style.display = "block";
+
+        const maxX = area.clientWidth - noBtn.offsetWidth;
+        const maxY = area.clientHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    function yesClicked() {
+        document.body.innerHTML = `
+        <div class="reveal">
+            <h1 style="color:#e11d48;">YAYYYY! 💖</h1>
+            <p style="margin-bottom:25px;">I can’t wait to celebrate our <b>80th Monthsary</b> </p>
+
+            <div class="detail">
+                <span class="label">📅 Date</span>
+                January 8, 2026
+            </div>
+
+            <div class="detail">
+                <span class="label">⏰ Time</span>
+                1:00 PM onwards
+            </div>
+
+            <div class="detail">
+                <span class="label">📍 Location</span>
+                You choose, I pay
+            </div>
+
+            <p style="margin-top:30px;font-weight:600;color:#444;">
+                I will pick you up babaaa
+            </p>
+        </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
